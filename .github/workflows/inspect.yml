@@ -1,0 +1,14 @@
+name: inspect
+on: push
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: kernel details and some details
+        run: |
+          uname -a
+          ls -la
+      - name: count of files
+        run: ls -l | wc -l
