@@ -1,0 +1,15 @@
+name: env workflow
+on:
+  push
+env:
+  APP_NAME: journey
+jobs:
+  env-demo:
+    runs-on: ubuntu-latest
+    env:
+      LOG_LEVEL: info
+    steps:
+      - name: printing
+        env:
+          LOG_LEVEL: debug
+        run: echo "$APP_NAME HAS $LOG_LEVEL"
