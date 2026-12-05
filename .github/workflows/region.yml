@@ -1,0 +1,9 @@
+name: deploy region
+on: 
+  push
+jobs:
+  region:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print vars
+        run: echo "this is ${{ vars.DEPLOY_REGION }} 
