@@ -10,5 +10,5 @@ jobs:
       - name: Flaky check
         run: sh runtests.sh
       - name: Stop test database
-        if: failure()
+        if: always()
         run: echo "cleaned up everything"
