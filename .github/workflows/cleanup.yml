@@ -1,0 +1,14 @@
+name: cleanup
+on:
+  push
+jobs:
+  databasetest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start test database
+        run: echo "started database"
+      - name: Flaky check
+        run: sh runtests.sh
+      - name: Stop test database
+        if: failure()
+        run: echo "cleaned up everything"
