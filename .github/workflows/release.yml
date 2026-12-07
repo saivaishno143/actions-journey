@@ -1,0 +1,20 @@
+name: fan-in,out
+on:
+  push
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: linting
+        run: echo "lint success"
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: unit tests
+        run: echo "tests passed"
+  package:
+    runs-on: ubuntu-latest
+    needs: [lint, unit-tests]
+    steps:
+      - name: packaging
+        run: echo "package success"
