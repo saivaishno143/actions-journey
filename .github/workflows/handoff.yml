@@ -1,0 +1,24 @@
+name: handoff
+on:
+  push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: making a file
+        run: echo "hello buddy !" >> app.txt
+      - name: upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-package
+          path: app.txt
+  verify:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: download package
+        uses: actions/download-artifact@v4
+        with:
+          name: app-package
+      - name: test the package
+        run: test -f app.txt
