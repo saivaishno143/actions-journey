@@ -1,0 +1,15 @@
+name: upload artifact
+on:
+  push
+jobs:
+  artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: making a file
+        run: touch report.txt && date >> report.txt
+      - name: upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: report.txt
+          retention-days: 5
