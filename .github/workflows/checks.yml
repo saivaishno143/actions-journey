@@ -3,7 +3,7 @@ on:
   workflow_call:
 jobs:
   test:
-    runs-on: ubuntu-runner
+    runs-on: ubuntu-latest
     steps:
       - name: checkout
         uses: actions/checkout@v4
