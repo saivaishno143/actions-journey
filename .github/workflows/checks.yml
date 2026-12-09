@@ -1,0 +1,11 @@
+name: checks
+on:
+  workflow_call:
+jobs:
+  test:
+    runs-on: ubuntu-runner
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: checks code
+        run: echo "check all our code"
