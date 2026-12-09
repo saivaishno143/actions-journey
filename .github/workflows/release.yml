@@ -1,20 +1,11 @@
-name: fan-in,out
+name: input and secret pass
 on:
   push
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: linting
-        run: echo "lint success"
-  unit-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - name: unit tests
-        run: echo "tests passed"
-  package:
-    runs-on: ubuntu-latest
-    needs: [lint, unit-tests]
-    steps:
-      - name: packaging
-        run: echo "package success"
+  reusablewithinp:
+    uses: ./.github/workflows/notify.yml
+    with:
+      environment: prod
+    secrets:
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+      

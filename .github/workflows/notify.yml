@@ -1,0 +1,16 @@
+name: notify
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+    secrets:
+      NOTIFY_TOKEN:
+        required: true
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - name: environment mention
+        run: echo "we are currently working in ${{ inputs.environment }}"
