@@ -13,6 +13,6 @@ runs:
   using: composite
   steps:
     - name: print app and environment
-      run: echo "this is ${{inputs.app-nae}} on ${{inputs.environment}}"
+      run: echo "this is ${{inputs.app-name}} on ${{inputs.environment}}"
       shell: bash
 
