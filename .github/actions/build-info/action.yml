@@ -1,0 +1,14 @@
+name: build-info
+description: Print branch, commit, and Python version
+runs:
+  using: composite
+  steps:
+    - name: print branch
+      shell: bash
+      run: echo "Branch $GITHUB_REF_NAME"
+    - name: print commit
+      run: echo "commit $GITHUB_SHA"
+      shell: bash
+    - name: python version
+      run: python3 --version
+      shell: bash
