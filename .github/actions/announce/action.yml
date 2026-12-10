@@ -1,0 +1,17 @@
+name: announce
+description: composite file with inputs
+
+inputs:
+  app-name:
+    required: true
+    description: describes app-name
+  environment:
+    required: false
+    description: describes environment
+    default: staging
+runs:
+  using: composite
+  steps:
+    - name: print app and environment
+      run: echo "this is ${{inputs.app-nae}} on ${{inputs.environment}}"
+
