@@ -1,0 +1,13 @@
+name: harden
+on:
+  push
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 #4.1.1
+      - name: list files
+        run: ls -l
