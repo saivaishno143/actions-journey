@@ -1,13 +1,22 @@
 name: cleanup
 on:
-  push
+  push:
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: "Fail the test step to show that cleanup still runs"
+        type: boolean
+        default: false
 jobs:
   databasetest:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Start test database
         run: echo "started database"
-      - name: Flaky check
+      - name: Run tests
+        env:
+          SIMULATE_FAILURE: ${{ inputs.simulate_failure || false }}
         run: sh runtests.sh
       - name: Stop test database
         if: always()
